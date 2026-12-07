@@ -50,7 +50,7 @@ importers:
         version: 11.0.24(@types/node@26.6.5)(prettier@3.9.6)(uglify-js@3.19.3)
       '@nestjs/schematics':
         specifier: ^12.0.6
-        version: 12.0.6(chokidar@4.0.3)(prettier@3.9.6)(typescript@6.0.3)
+        version: 12.0.6(prettier@3.9.6)(typescript@6.0.3)
       '@nestjs/testing':
         specifier: ^11.1.27
         version: 11.1.28(@nestjs/common@11.2.7(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.26)(@nestjs/platform-express@11.2.7)
@@ -3077,8 +3077,8 @@ packages:
       uglify-js:
         optional: true
 
-  terser@5.46.1:
-    resolution: {integrity: sha512-vzCjQO/rgUuK9sf8VJZvjqiqiHFaZLnOiimmUuOKODxWL8mm/xua7viT7aqX7dgPY60otQjUotzFMmCB4VdmqQ==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -3380,7 +3380,7 @@ snapshots:
     optionalDependencies:
       chokidar: 4.0.3
 
-  '@angular-devkit/core@22.2.0(chokidar@4.0.3)':
+  '@angular-devkit/core@22.2.0':
     dependencies:
       ajv: 8.20.0
       ajv-formats: 3.0.1
@@ -3388,8 +3388,6 @@ snapshots:
       picomatch: 4.0.7
       rxjs: 7.8.2
       source-map: 0.8.0
-    optionalDependencies:
-      chokidar: 4.0.3
 
   '@angular-devkit/schematics-cli@19.2.27(@types/node@26.6.5)(chokidar@4.0.3)':
     dependencies:
@@ -3423,9 +3421,9 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@angular-devkit/schematics@22.2.0(chokidar@4.0.3)':
+  '@angular-devkit/schematics@22.2.0':
     dependencies:
-      '@angular-devkit/core': 22.2.0(chokidar@4.0.3)
+      '@angular-devkit/core': 22.2.0
       jsonc-parser: 3.3.1
       magic-string: 1.4.1
       ora: 9.4.1
@@ -4240,10 +4238,10 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@nestjs/schematics@12.0.6(chokidar@4.0.3)(prettier@3.9.6)(typescript@6.0.3)':
+  '@nestjs/schematics@12.0.6(prettier@3.9.6)(typescript@6.0.3)':
     dependencies:
-      '@angular-devkit/core': 22.2.0(chokidar@4.0.3)
-      '@angular-devkit/schematics': 22.2.0(chokidar@4.0.3)
+      '@angular-devkit/core': 22.2.0
+      '@angular-devkit/schematics': 22.2.0
       comment-json: 5.0.0
       jsonc-parser: 3.3.1
       pluralize: 8.0.0
@@ -6690,12 +6688,12 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.3.3
-      terser: 5.46.1
+      terser: 5.51.4
       webpack: 5.106.2(uglify-js@3.19.3)
     optionalDependencies:
       uglify-js: 3.19.3
 
-  terser@5.46.1:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.18.0
