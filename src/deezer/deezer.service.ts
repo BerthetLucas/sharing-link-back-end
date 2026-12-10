@@ -14,7 +14,9 @@ export class DeezerService {
     album: string,
     track: string,
   ): Promise<{ link: string; cover: string }> {
-    const query = `artist:${artist} album:${album} track:"${track}"`;
+    // Deezer returns no result when `album:` is combined with other filters, so search
+    // by artist + track and use the album only to pick the best match.
+    const query = `artist:"${artist}" track:"${track}"`;
 
     try {
       const response = await lastValueFrom(
@@ -28,10 +30,11 @@ export class DeezerService {
         throw new BadRequestException('Song not found');
       }
 
-      const link = results[0].link;
-      const cover = results[0].album.cover_big;
+      const match =
+        results.find((result) => result.album.title.toLowerCase() === album.toLowerCase()) ??
+        results[0];
 
-      return { link, cover };
+      return { link: match.link, cover: match.album.cover_big };
     } catch (error) {
       if (error instanceof BadRequestException) throw error;
       this.logger.error('Deezer search API error', error);
